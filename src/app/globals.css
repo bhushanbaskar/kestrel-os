@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --crt-bg: #1a1a16;
+  --crt-panel: #1f1f1a;
+  --crt-elevated: #26251e;
+  --amber: #ffcf7b;
+  --amber-dim: #cfa661;
+  --bezel: #666258;
+  --inode: #9dff7a;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--crt-bg);
+    color: var(--amber);
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    overflow-x: hidden;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background-color: var(--amber);
+    color: var(--crt-bg);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--inode);
+    outline-offset: 2px;
+  }
+}
+
+.bezel-frame {
+  border: 2px solid var(--bezel);
+  background-color: var(--crt-bg);
+}
+
+.bezel-panel {
+  border: 1px solid var(--bezel);
+  background-color: var(--crt-panel);
+}
+
+.bezel-divider {
+  border-color: var(--bezel);
+}
+
+.phosphor-amber {
+  color: var(--amber);
+}
+
+.phosphor-inode {
+  color: var(--inode);
+}
+
+.phosphor-muted {
+  color: #b7ae9c;
+}
+
+.crt-cursor {
+  display: inline-block;
+  width: 0.62em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background-color: var(--amber);
+}
+
+.crt-cursor-inode {
+  background-color: var(--inode);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phosphor-amber {
+    text-shadow: 0 0 8px rgba(255, 207, 123, 0.24);
+  }
+
+  .phosphor-inode {
+    text-shadow: 0 0 8px rgba(157, 255, 122, 0.28);
+  }
+
+  .crt-scanlines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 207, 123, 0.025) 0px,
+      rgba(255, 207, 123, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  @keyframes cursor-blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .crt-cursor {
+    animation: cursor-blink 1.05s steps(1, end) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
+
