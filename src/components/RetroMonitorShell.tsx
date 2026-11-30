@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { VHS } from "@/components/canvasui/VHS";
 
 interface RetroMonitorShellProps {
   windowTitle: string;
@@ -76,76 +77,97 @@ export function RetroMonitorShell({
               />
             )}
 
-            {/* Screen Content */}
-            <div className="relative z-10 flex min-h-[78vh] flex-col justify-between">
-              {/* Screen Top Status Strip */}
-              <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#666258] bg-[#161612]/90 px-3 py-2.5 sm:px-5">
-                <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-                  <span
-                    className={`text-xs font-bold tracking-wider phosphor-amber sm:text-sm ${
-                      isFault ? "crt-glitch-text" : ""
-                    }`}
+            {/* Screen Content wrapped in WebGL VHS shader */}
+            <VHS
+              className="relative z-10 h-[78vh] min-h-[520px] w-full sm:h-[82vh]"
+              wave={isFault ? 1 : 0.25}
+              jitter={isFault ? 0.25 : 0.04}
+              crease={isFault ? 0.14 : 0.02}
+              switching={isFault ? 0.1 : 0.01}
+              speed={isFault ? 0.55 : 0.35}
+              aberration={isFault ? 2 : 1}
+              bloom={isFault ? 0.4 : 0.2}
+              grain={isFault ? 0.12 : 0.05}
+              scanlines={isFault ? 0.14 : 0.08}
+              saturation={1}
+              barrel={0}
+              vignette={isFault ? 0.15 : 0.08}
+              switchingHeight={isFault ? 0.025 : 0.01}
+              acBeat={isFault ? 1 : 0.3}
+              exposure={1}
+            >
+              <div className="flex min-h-full flex-col justify-between">
+                {/* Screen Top Status Strip */}
+                <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#666258] bg-[#161612]/90 px-3 py-2.5 sm:px-5">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                    <span
+                      className={`text-xs font-bold tracking-wider phosphor-amber sm:text-sm ${
+                        isFault ? "crt-glitch-text" : ""
+                      }`}
+                    >
+                      {headerTitle}
+                    </span>
+                    <span className="text-xs text-[#c2b8a4]">
+                      [{devicePath}]
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`border px-2 py-0.5 text-xs font-semibold tracking-wide ${
+                        isFault
+                          ? "border-[#ffcf7b] text-[#ffcf7b] phosphor-amber"
+                          : "border-[#9dff7a] text-[#9dff7a] phosphor-inode"
+                      }`}
+                    >
+                      {statusLabel}
+                    </span>
+                    {rightSlot}
+                  </div>
+                </header>
+
+                {/* Main Terminal Viewport */}
+                <main className="flex-1 p-3 sm:p-5">{children}</main>
+
+                {/* Screen Bottom Navigation Strip */}
+                <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[#666258] bg-[#161612]/90 px-3 py-2 text-xs text-[#c2b8a4] sm:px-5">
+                  <div>{footerLeft}</div>
+                  <nav
+                    aria-label="Workstation routes"
+                    className="flex flex-wrap items-center gap-3"
                   >
-                    {headerTitle}
-                  </span>
-                  <span className="text-xs text-[#c2b8a4]">[{devicePath}]</span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`border px-2 py-0.5 text-xs font-semibold tracking-wide ${
-                      isFault
-                        ? "border-[#ffcf7b] text-[#ffcf7b] phosphor-amber"
-                        : "border-[#9dff7a] text-[#9dff7a] phosphor-inode"
-                    }`}
-                  >
-                    {statusLabel}
-                  </span>
-                  {rightSlot}
-                </div>
-              </header>
-
-              {/* Main Terminal Viewport */}
-              <main className="flex-1 p-3 sm:p-5">{children}</main>
-
-              {/* Screen Bottom Navigation Strip */}
-              <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[#666258] bg-[#161612]/90 px-3 py-2 text-xs text-[#c2b8a4] sm:px-5">
-                <div>{footerLeft}</div>
-                <nav
-                  aria-label="Workstation routes"
-                  className="flex flex-wrap items-center gap-3"
-                >
-                  {footerRight ?? (
-                    <>
-                      <Link
-                        href="/"
-                        className="text-[#9dff7a] underline-offset-4 hover:underline"
-                      >
-                        Home (/)
-                      </Link>
-                      <Link
-                        href="/docs"
-                        className="text-[#ffcf7b] underline-offset-4 hover:underline"
-                      >
-                        Manual
-                      </Link>
-                      <Link
-                        href="/system"
-                        className="text-[#ffcf7b] underline-offset-4 hover:underline"
-                      >
-                        System
-                      </Link>
-                      <Link
-                        href="/archive"
-                        className="text-[#ffcf7b] underline-offset-4 hover:underline"
-                      >
-                        Archive
-                      </Link>
-                    </>
-                  )}
-                </nav>
-              </footer>
-            </div>
+                    {footerRight ?? (
+                      <>
+                        <Link
+                          href="/"
+                          className="text-[#9dff7a] underline-offset-4 hover:underline"
+                        >
+                          Home (/)
+                        </Link>
+                        <Link
+                          href="/docs"
+                          className="text-[#ffcf7b] underline-offset-4 hover:underline"
+                        >
+                          Manual
+                        </Link>
+                        <Link
+                          href="/system"
+                          className="text-[#ffcf7b] underline-offset-4 hover:underline"
+                        >
+                          System
+                        </Link>
+                        <Link
+                          href="/archive"
+                          className="text-[#ffcf7b] underline-offset-4 hover:underline"
+                        >
+                          Archive
+                        </Link>
+                      </>
+                    )}
+                  </nav>
+                </footer>
+              </div>
+            </VHS>
           </div>
         </div>
 

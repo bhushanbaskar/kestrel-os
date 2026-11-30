@@ -95,5 +95,6 @@ curl -I http://localhost:3000/deep/nested/missing-route
   - [React](https://react.dev/) (MIT License)
   - [Tailwind CSS](https://tailwindcss.com/) (MIT License)
   - [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) via `next/font/google` (SIL Open Font License)
-  - All visual geometry, ASCII schematic art, and Web Audio API sound effects are authored in-code with zero external images, audio files, or tracking scripts.
+  - Canvas UI WebGL2 `VHS` component (`@canvas-ui/vhs-react`) for tape wave, head-switch noise, chroma bloom, grain, and scanlines
+  - All workstation chrome, K-Bit companion pixel art, ASCII schematic art, and Web Audio API sound effects are authored in-code with zero external images, audio files, or tracking scripts.
 

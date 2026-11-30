@@ -24,6 +24,7 @@ It was built from scratch with **Next.js App Router (`src/app/not-found.tsx`)**,
   - **React & React DOM** (MIT)
   - **Tailwind CSS** (MIT)
   - **IBM Plex Mono** via `next/font/google` (SIL Open Font License)
+  - **Canvas UI `VHS` (`@canvas-ui/vhs-react`)** WebGL2 CRT/VHS shader component (`src/components/canvasui/VHS.tsx`)
 - **Media, Audio & Trackers:**
   - Zero external audio files, images, icon packs, or analytics/tracking scripts. All sound effects are synthesized client-side via the browser's Web Audio API (starting muted by default), and all hardware frames and schematics are rendered via CSS and ASCII/Unicode text.
 
