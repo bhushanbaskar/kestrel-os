@@ -11,7 +11,7 @@ The lost destination represents a quarantined disk sector where unmapped paths a
 
 For explorers who stick around, the utility offers real keyboard-first workstation controls (`ArrowUp`/`ArrowDown`, `Tab`, `Enter`, `R`, `F`/`FSCK`, `M`, `H`), a bad-sector reconstruction pass on `QUARANTINE.0x194` that decodes corrupted hex into a Kestrel-92 hardware schematic, a hidden `SYSOP_NOTE.ASC` file unlocked via `FSCK`, multi-visit `localStorage` telemetry that escalates diagnostic warnings on repeat visits, and a muted-by-default Web Audio API drive-seek synthesizer.
 
-It was built from scratch with **Next.js App Router (`src/app/not-found.tsx`)**, **TypeScript**, **Tailwind CSS**, and self-hosted **IBM Plex Mono** (`next/font/google`), ensuring genuine HTTP `404` responses on both shallow and deeply nested missing routes.
+It was built from scratch with **Next.js App Router (`src/app/not-found.tsx`)**, **TypeScript**, **Tailwind CSS**, and Vercel's official **Geist** font family (`Geist Pixel`, `Geist Mono`, `Geist` via `next/font/google`), ensuring genuine HTTP `404` responses on both shallow and deeply nested missing routes.
 
 ---
 
@@ -23,7 +23,7 @@ It was built from scratch with **Next.js App Router (`src/app/not-found.tsx`)**,
   - **Next.js** (MIT)
   - **React & React DOM** (MIT)
   - **Tailwind CSS** (MIT)
-  - **IBM Plex Mono** via `next/font/google` (SIL Open Font License)
+  - **Geist, Geist Mono & Geist Pixel** by Vercel via `next/font/google` (SIL Open Font License)
   - **Canvas UI `VHS` (`@canvas-ui/vhs-react`)** WebGL2 CRT/VHS shader component (`src/components/canvasui/VHS.tsx`)
 - **Media, Audio & Trackers:**
   - Zero external audio files, images, icon packs, or analytics/tracking scripts. All sound effects are synthesized client-side via the browser's Web Audio API (starting muted by default), and all hardware frames and schematics are rendered via CSS and ASCII/Unicode text.

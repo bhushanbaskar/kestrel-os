@@ -23,7 +23,7 @@ export default function SystemPage() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#666258] pb-3">
           <div>
-            <h1 className="text-base font-bold text-[#9dff7a] phosphor-inode sm:text-lg">
+            <h1 className="font-display-pixel text-lg font-bold text-[#9dff7a] phosphor-inode sm:text-xl">
               /SYSTEM — CMOS &amp; CONTROLLER STATUS
             </h1>
             <p className="mt-1 text-xs text-[#b7ae9c]">

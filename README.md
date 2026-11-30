@@ -17,7 +17,7 @@ Visitors are never trapped in a cryptic shell: the screen immediately explains i
 
 - **Framework:** Next.js 16 (App Router) + React 19 + TypeScript
 - **Styling:** Tailwind CSS v4 + custom CRT phosphor bezel CSS (`#1a1a16`, `#ffcf7b`, `#666258`, `#9dff7a`)
-- **Typography:** Self-hosted `IBM Plex Mono` via `next/font/google`
+- **Typography:** Official Vercel font suite (`Geist Pixel` for retro CRT display headers, `Geist Mono` for terminal listings/hex dumps, `Geist` for plain-English guidance) self-hosted via `next/font/google` with system monospace/sans fallbacks
 - **Audio:** Zero-asset Web Audio API oscillator synth (starts 100% muted on load)
 - **Persistence:** Client-side `localStorage` boot-count telemetry (`1st`, `2nd`, `3rd+` visit escalation)
 
@@ -94,7 +94,7 @@ curl -I http://localhost:3000/deep/nested/missing-route
   - [Next.js](https://nextjs.org/) (MIT License)
   - [React](https://react.dev/) (MIT License)
   - [Tailwind CSS](https://tailwindcss.com/) (MIT License)
-  - [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) via `next/font/google` (SIL Open Font License)
+  - [Geist, Geist Mono & Geist Pixel](https://vercel.com/font) by Vercel via `next/font/google` (SIL Open Font License)
   - Canvas UI WebGL2 `VHS` component (`@canvas-ui/vhs-react`) for tape wave, head-switch noise, chroma bloom, grain, and scanlines
   - All workstation chrome, K-Bit companion pixel art, ASCII schematic art, and Web Audio API sound effects are authored in-code with zero external images, audio files, or tracking scripts.
 

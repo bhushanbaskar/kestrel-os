@@ -389,7 +389,7 @@ export function RecoveryDeck() {
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#666258]/70 pb-2">
             <h1
               id="fault-diagnosis-title"
-              className="crt-glitch-text text-base font-bold tracking-wide text-[#ffcf7b] phosphor-amber sm:text-lg"
+              className="font-display-pixel crt-glitch-text text-lg font-bold tracking-wide text-[#ffcf7b] phosphor-amber sm:text-xl"
             >
               404 — PAGE NOT FOUND (SECTOR 0x194)
             </h1>
@@ -398,7 +398,7 @@ export function RecoveryDeck() {
             </span>
           </div>
 
-          <p className="mt-2.5 text-sm leading-relaxed text-[#ffcf7b]">
+          <p className="font-readable mt-2.5 text-sm leading-relaxed text-[#ffcf7b]">
             We couldn&apos;t find{" "}
             <code className="border border-[#666258] bg-[#141410] px-1.5 py-0.5 text-xs break-all text-[#9dff7a]">
               {pathname}

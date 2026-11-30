@@ -83,10 +83,10 @@ export default function HomePage() {
             {/* Clean Welcome & System Summary */}
             <div className="space-y-3 md:col-span-7">
               <div>
-                <h1 className="text-base font-bold tracking-wide text-[#9dff7a] phosphor-inode sm:text-xl">
+                <h1 className="font-display-pixel text-lg font-bold tracking-wide text-[#9dff7a] phosphor-inode sm:text-2xl">
                   WELCOME TO KESTREL OS v2.4
                 </h1>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#ffcf7b]">
+                <p className="font-readable mt-1.5 text-sm leading-relaxed text-[#ffcf7b]">
                   Everything is running normally. This is the healthy home
                   desktop of the Kestrel-92 workstation. Pick a section below to
                   explore, or test what happens when a page goes missing.
@@ -136,10 +136,10 @@ export default function HomePage() {
                     <span className="text-[#c2b8a4]">{item.tag}</span>
                     <span className="text-[#9dff7a]">{item.href}</span>
                   </div>
-                  <h3 className="mt-1.5 text-sm font-bold text-[#ffcf7b] group-hover:text-[#9dff7a]">
+                  <h3 className="font-display-pixel mt-1.5 text-base font-bold text-[#ffcf7b] group-hover:text-[#9dff7a]">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#c2b8a4]">
+                  <p className="font-readable mt-1 text-xs leading-relaxed text-[#c2b8a4]">
                     {item.description}
                   </p>
                 </div>

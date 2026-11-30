@@ -101,7 +101,7 @@ export function RetroMonitorShell({
                 <header className="flex flex-wrap items-center justify-between gap-2 border-b border-[#666258] bg-[#161612]/90 px-3 py-2.5 sm:px-5">
                   <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
                     <span
-                      className={`text-xs font-bold tracking-wider phosphor-amber sm:text-sm ${
+                      className={`font-display-pixel text-sm font-bold tracking-wider phosphor-amber sm:text-base ${
                         isFault ? "crt-glitch-text" : ""
                       }`}
                     >
