@@ -1,161 +1,195 @@
 import Link from "next/link";
 import { WorkstationFrame } from "@/components/WorkstationFrame";
-import { MOUNTED_ROUTES } from "@/lib/route-matcher";
 import { PathProbeForm } from "@/components/PathProbeForm";
 
-const FAULT_PROBES = [
+const WORKSPACE_SECTIONS = [
   {
-    href: "/ghost-sector",
-    label: "SHALLOW MISSING SECTOR",
-    code: "HTTP 404",
-    note: "Tests single-segment missing route handling.",
+    href: "/docs",
+    tag: "MANUAL",
+    title: "Operator Manual",
+    description:
+      "Read how Kestrel OS works, valid directories, and keyboard shortcuts.",
   },
   {
-    href: "/deep/lost/sector",
-    label: "NESTED MISSING PATH",
-    code: "HTTP 404",
-    note: "Tests multi-segment nested route fallback.",
+    href: "/system",
+    tag: "SYSTEM",
+    title: "Hardware Telemetry",
+    description:
+      "Check processor, memory, CRT phosphor specs, and drive health.",
   },
   {
-    href: "/docz/boot-manual",
-    label: "TYPO MOUNT TARGET",
-    code: "HTTP 404",
-    note: "Tests probable mount resolution toward /docs.",
+    href: "/archive",
+    tag: "ARCHIVE",
+    title: "Tape Archive",
+    description:
+      "Browse clean 1992 system snapshots and verified backup records.",
   },
 ];
+
+const DEMO_404_ROUTES = [
+  { href: "/ghost-sector", label: "/ghost-sector (Shallow 404)" },
+  { href: "/deep/lost/sector", label: "/deep/lost/sector (Nested 404)" },
+  { href: "/docz/boot-manual", label: "/docz/boot-manual (Typo Hint)" },
+];
+
+const KESTREL_CREST = [
+  "         /\\",
+  "        /oo\\",
+  "       /oooo\\",
+  "      /oooooo\\",
+  "     /oo/--\\oo\\",
+  "    /oo/    \\oo\\",
+  "   /oo/ K-92 \\oo\\",
+  "  /oo/________\\oo\\",
+  " /oo/          \\oo\\",
+  "/__/            \\__\\",
+].join("\n");
 
 export default function HomePage() {
   return (
     <WorkstationFrame
-      title="KESTREL OS v2.4 // ROOT VOLUME A:"
+      title="KESTREL-92 // WORKSTATION HOME"
       devicePath="/dev/hda0"
-      statusLabel="MOUNTED [200 OK]"
+      statusLabel="ONLINE [200 OK]"
       statusTone="inode"
     >
       <div className="space-y-5">
-        {/* Volume Banner */}
-        <section className="bezel-panel p-3 sm:p-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#666258] pb-2">
-            <h1 className="text-base font-bold tracking-wide text-[#9dff7a] phosphor-inode sm:text-lg">
-              VOLUME A: (/dev/hda0) — HEALTHY MOUNT
-            </h1>
-            <span className="text-xs text-[#b7ae9c]">
-              CHS 615/4/17 // 4096 BYTES/BLOCK
-            </span>
+        {/* Prompt Header */}
+        <div className="text-xs text-[#c2b8a4]">
+          <span className="text-[#9dff7a]">[kestrel@hda0 ~]$</span> neofetch
+          --home
+        </div>
+
+        {/* Neofetch-inspired Hero Section */}
+        <section className="bezel-panel p-3.5 sm:p-5">
+          <div className="grid grid-cols-1 items-center gap-5 md:grid-cols-12">
+            {/* ASCII Workstation Crest */}
+            <div className="flex flex-col items-center justify-center border border-[#666258]/60 bg-[#141410] p-3 md:col-span-5">
+              <pre
+                aria-hidden="true"
+                className="text-[11px] leading-tight text-[#ffcf7b] phosphor-amber sm:text-xs"
+              >
+                {KESTREL_CREST}
+              </pre>
+              {/* Retro Calibration Swatches */}
+              <div className="mt-3 flex items-center gap-1" aria-hidden="true">
+                <span className="h-2.5 w-6 bg-[#9dff7a]" />
+                <span className="h-2.5 w-6 bg-[#ffcf7b]" />
+                <span className="h-2.5 w-6 bg-[#cfa661]" />
+                <span className="h-2.5 w-6 bg-[#666258]" />
+              </div>
+            </div>
+
+            {/* Clean Welcome & System Summary */}
+            <div className="space-y-3 md:col-span-7">
+              <div>
+                <h1 className="text-base font-bold tracking-wide text-[#9dff7a] phosphor-inode sm:text-xl">
+                  WELCOME TO KESTREL OS v2.4
+                </h1>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#ffcf7b]">
+                  Everything is running normally. This is the healthy home
+                  desktop of the Kestrel-92 workstation. Pick a section below to
+                  explore, or test what happens when a page goes missing.
+                  <span className="crt-cursor ml-1.5" aria-hidden="true" />
+                </p>
+              </div>
+
+              <dl className="grid grid-cols-1 gap-x-4 gap-y-1 border-t border-[#666258]/70 pt-3 text-xs sm:grid-cols-2">
+                <div className="flex gap-2">
+                  <dt className="text-[#c2b8a4]">OS:</dt>
+                  <dd className="text-[#ffcf7b]">Kestrel OS v2.4</dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="text-[#c2b8a4]">Status:</dt>
+                  <dd className="text-[#9dff7a]">Healthy (200 OK)</dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="text-[#c2b8a4]">Display:</dt>
+                  <dd className="text-[#ffcf7b]">Amber CRT-14</dd>
+                </div>
+                <div className="flex gap-2">
+                  <dt className="text-[#c2b8a4]">Storage:</dt>
+                  <dd className="text-[#ffcf7b]">/dev/hda0 Mounted</dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#ffcf7b]">
-            Root filesystem mounted in read-write mode. All core system
-            partitions passed cylinder parity verification. Select a mounted
-            directory below or test an unmapped sector address to invoke the
-            Disk Salvage Utility.
-            <span className="crt-cursor ml-1.5" aria-hidden="true" />
-          </p>
         </section>
 
-        {/* Two-Pane Directory + Fault Probe Grid */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-          {/* Mounted Directories */}
-          <section
-            className="bezel-panel flex flex-col justify-between p-3 sm:p-4 md:col-span-7"
-            aria-labelledby="mounted-dirs-heading"
+        {/* Simple, Inviting Navigation Cards */}
+        <section aria-labelledby="explore-heading">
+          <h2
+            id="explore-heading"
+            className="mb-2.5 text-xs font-bold tracking-widest text-[#c2b8a4]"
           >
-            <div>
-              <div className="flex items-center justify-between border-b border-[#666258] pb-2">
-                <h2
-                  id="mounted-dirs-heading"
-                  className="text-xs font-bold tracking-widest text-[#ffcf7b]"
-                >
-                  MOUNTED DIRECTORIES (READABLE INODES)
-                </h2>
-                <span className="text-xs text-[#9dff7a]">4 ACTIVE</span>
-              </div>
+            EXPLORE WORKSPACE
+          </h2>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {WORKSPACE_SECTIONS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group bezel-panel flex flex-col justify-between p-3.5 transition-colors hover:border-[#9dff7a] hover:bg-[#24231b]"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-[#c2b8a4]">{item.tag}</span>
+                    <span className="text-[#9dff7a]">{item.href}</span>
+                  </div>
+                  <h3 className="mt-1.5 text-sm font-bold text-[#ffcf7b] group-hover:text-[#9dff7a]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#c2b8a4]">
+                    {item.description}
+                  </p>
+                </div>
+                <div className="mt-3 text-xs font-semibold text-[#9dff7a]">
+                  OPEN SECTION &rarr;
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-              <ul className="mt-3 divide-y divide-[#666258]/60">
-                {MOUNTED_ROUTES.map((route) => (
-                  <li key={route.path} className="py-2.5 first:pt-1 last:pb-1">
-                    <Link
-                      href={route.path}
-                      className="group flex flex-col gap-1 border border-transparent p-2 transition-colors hover:border-[#9dff7a] hover:bg-[#26251e]"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-[#9dff7a] group-hover:underline">
-                          {route.path === "/" ? "/ (ROOT)" : route.path}
-                        </span>
-                        <span className="text-xs text-[#b7ae9c]">
-                          {route.device}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <span className="text-[#ffcf7b]">{route.label}</span>
-                        <span className="text-[#b7ae9c]">[200 OK]</span>
-                      </div>
-                      <p className="text-xs text-[#b7ae9c]">{route.summary}</p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* Clear Interactive 404 Demo Launcher */}
+        <section
+          className="bezel-panel p-3.5 sm:p-4"
+          aria-labelledby="try-404-heading"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#666258]/70 pb-2">
+            <h2
+              id="try-404-heading"
+              className="text-xs font-bold tracking-wider text-[#ffcf7b]"
+            >
+              TRY A MISSING PAGE (TRIGGER HTTP 404 RECOVERY)
+            </h2>
+            <span className="text-[11px] text-[#c2b8a4]">
+              Switches CRT to Fault Mode
+            </span>
+          </div>
 
-            <div className="mt-4 border-t border-[#666258] pt-3 text-xs text-[#b7ae9c]">
-              SUPERBLOCK CRC: <span className="text-[#9dff7a]">0x8F41A20C</span>{" "}
-              {"//"} BAD SECTORS MASKED: <span className="text-[#ffcf7b]">0x194</span>
-            </div>
-          </section>
+          <p className="mt-2 text-xs leading-relaxed text-[#c2b8a4]">
+            Click any broken address below (or type your own) to leave the
+            healthy desktop and trigger the noisy, glitching{" "}
+            <span className="text-[#ffcf7b]">404 Disk Salvage Utility</span>.
+          </p>
 
-          {/* Unmapped Sector Probes */}
-          <section
-            className="bezel-panel flex flex-col justify-between p-3 sm:p-4 md:col-span-5"
-            aria-labelledby="fault-probe-heading"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b border-[#666258] pb-2">
-                <h2
-                  id="fault-probe-heading"
-                  className="text-xs font-bold tracking-widest text-[#ffcf7b]"
-                >
-                  DIAGNOSTIC FAULT PROBES (404 TEST)
-                </h2>
-                <span className="text-xs text-[#ffcf7b]">SECTOR 0x194</span>
-              </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {DEMO_404_ROUTES.map((route) => (
+              <Link
+                key={route.href}
+                href={route.href}
+                className="border border-[#666258] bg-[#161612] px-2.5 py-1.5 text-xs text-[#ffcf7b] transition-colors hover:border-[#ffcf7b] hover:bg-[#27251d]"
+              >
+                {route.label}
+              </Link>
+            ))}
+          </div>
 
-              <p className="mt-2.5 text-xs leading-relaxed text-[#b7ae9c]">
-                Navigate to any unmapped address below to boot{" "}
-                <span className="text-[#ffcf7b]">
-                  KESTREL BIOS // DISK SALVAGE UTILITY v2.4
-                </span>{" "}
-                with a genuine HTTP <span className="text-[#ffcf7b]">404</span>{" "}
-                response.
-              </p>
-
-              <ul className="mt-3 space-y-2">
-                {FAULT_PROBES.map((probe) => (
-                  <li key={probe.href}>
-                    <Link
-                      href={probe.href}
-                      className="block border border-[#666258] bg-[#1a1a16] p-2.5 transition-colors hover:border-[#ffcf7b] hover:bg-[#26251e]"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="break-all text-xs font-semibold text-[#ffcf7b]">
-                          {probe.href}
-                        </span>
-                        <span className="border border-[#666258] px-1.5 py-0.5 text-[11px] text-[#ffcf7b]">
-                          {probe.code}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[11px] text-[#b7ae9c]">
-                        {probe.label} — {probe.note}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-4 border-t border-[#666258] pt-3">
-              <PathProbeForm />
-            </div>
-          </section>
-        </div>
+          <div className="mt-3 border-t border-[#666258]/70 pt-3">
+            <PathProbeForm />
+          </div>
+        </section>
       </div>
     </WorkstationFrame>
   );

@@ -10,13 +10,13 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KESTREL BIOS // DISK VOLUME A: (/dev/hda0)",
+  title: "KESTREL-92 // Retro Workstation & Disk Salvage",
   description:
-    "Kestrel-92 Workstation firmware and read-only sector salvage console.",
+    "Kestrel-92 amber-phosphor workstation and read-only HTTP 404 disk salvage utility.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a1a16",
+  themeColor: "#141310",
   width: "device-width",
   initialScale: 1,
 };
@@ -28,11 +28,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={ibmPlexMono.variable}>
-      <body className="min-h-screen bg-[#1a1a16] text-[#ffcf7b] antialiased">
-        <div className="crt-scanlines pointer-events-none fixed inset-0 z-50" aria-hidden="true" />
-        <div className="relative z-10 min-h-screen">{children}</div>
+      <body className="min-h-screen bg-[#141310] text-[#ffcf7b] antialiased">
+        {children}
       </body>
     </html>
   );
 }
-
